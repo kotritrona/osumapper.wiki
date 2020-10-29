@@ -1,10 +1,10 @@
 ## Time your song in osu!
 
-In order to create a beatmap, osumapper needs the correct timing first, i.e. BPM and offset.
+In order to create a beatmap, osumapper needs the correct timing first, i.e. **BPM and offset**.
 
 When a music file is imported to osu! editor, timing is the first thing it asks you to do.
 
-The best way is to do it yourself. There are many tutorials for timing in osu!, like [the first one I found on youtube](https://www.youtube.com/watch?v=xauZuMPgiQw).
+The best way is to do it yourself. There are many tutorials for osu! timing, like [the first one I found on youtube](https://www.youtube.com/watch?v=xauZuMPgiQw).
 
 However, since doing it yourself goes against the idea of auto-mapping, I also suggest using [Timing Analyzer by statementreply](https://osu.ppy.sh/users/126198). Put it in the osu! folder and give it music file, then it calculates the BPM and offset. It works about 90% of the time.
 
@@ -99,6 +99,16 @@ Note that each model has different default parameters. Type `model_params` in an
 
 [[[PIC9]]]
 
+## The GAN
+
+The GAN part takes a lot of time to run. For a full length song it will take about 5-10 minutes depending on difficulty.
+
+You can go play some osu! in the meantime. After it finishes training, downloads will pop up.
+
+Put the generated .osu file in the map folder (replacing the one with timing only) to see the results in osu!.
+
+If you're in the editor, you need to exit without saving and return to reload it.
+
 ## Making Taiko maps
 
 For Taiko maps you need to uncomment this part at the second last block of code. It applies taiko hitsounds (d/k/D/K) on the map.
@@ -135,8 +145,6 @@ Download Anaconda here: https://www.anaconda.com/products/individual (Download l
 
 Download Node.js here: https://nodejs.org/en/download/
 
-Use their installers to install them.
-
 ### Clone repository
 
 Press the big green Code button on the main page and select Download ZIP to download the code.
@@ -153,12 +161,58 @@ After the install is finished, use the Jupyter Notebook (it will also show up in
 
 ## Training models
 
+### Creating Maplist
+
+First of all, you need to create a file `maplist.txt` that contains maps you want to train with.
+
+I have created a helper tool to make this list. Run `node gen_maplist.js` to start it.
+
+[[[PIC13]]]
+
+Use the Filters to find maps you want. "Reverse" means the filter condition is reversed, i.e. filters to maps that don't satisfy the condition.
+
+Click "Next Search" to apply filters, "Reset Search" to reset, "Add to maplist" to add the filtered maps to the list on the right, and "Save maplist" to save the list for osumapper training.
+
+"Remove Submode" removes taiko, catch and mania maps from the list.
+
+To find only taiko, catch or mania maps, you need to use the "Game Mode" filter where Taiko is 1, Catch is 2 and Mania is 3.
+
+### Start training
+
+Open `01_Training.ipynb` to start training. Press Ctrl+Enter to run every block of code.
+
+For taiko and mania training, there are some code you need to uncomment before training.
+
+[[[PIC14]]]
+
+[[[PIC15]]]
+
 ### Training on Colab
+
+Train the model on Colab with this notebook:
 
 https://colab.research.google.com/github/kotritrona/osumapper/blob/master/v7.0/Colab_Training.ipynb
 
+First of all, you still need to download and install it on your computer.
+
+Run the first block of code in `01_Training.ipynb`, after which it will generate a bunch of .npz files under the `mapdata\` folder.
+
+Upload these files into your Google Drive under a `NPZ\` folder in "My Drive".
+
+[[[NPZFILE PIC]]]
+
+After that, simply run every block of code in the notebook.
+
+It will ask you for an auth code in one of the blocks to connect to your Google Drive (so it can use the NPZ files).
+
+[[[PIC16]]]
+
+When it finishes training, downloads will pop up.
+
+Additionally it will replace the default model with the newly trained model so you can create maps with it.
+
 ## Other
 
-If you run into problems or bugs, please report them in the Issues here or via discord.
+If you run into any problem or bug, please report them in the Issues tab here or via discord.
 
 The link for discord is mentioned in the Colab page.
