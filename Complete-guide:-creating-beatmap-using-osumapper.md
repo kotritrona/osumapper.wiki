@@ -98,7 +98,7 @@ Note that each model has different default parameters. Type `model_params` in an
 
 ![PIC9](https://i.imgur.com/YEfh5ih.jpg)
 
-## The GAN
+### The GAN
 
 The GAN part takes a long time to run. For a full length song it will take about 5-10 minutes depending on difficulty.
 
@@ -108,19 +108,27 @@ Put the generated .osu file in the map folder (replacing the one with timing onl
 
 If you're in the editor, you need to exit without saving and return to reload it.
 
-## Making Taiko maps
+### Cleaning up
+
+Uncomment this line to clean up if you want to make another map.
+
+Only run it after the map is downloaded and immediately comment back, because it deletes the output file too.
+
+![cleanup](https://i.imgur.com/1L06wUD.png)
+
+### Making Taiko maps
 
 For Taiko maps you need to uncomment this part at the second last block of code. It applies taiko hitsounds (d/k/D/K) on the map.
 
 ![PIC11](https://i.imgur.com/MusrPRD.jpg)
 
-## Making Catch maps
+### Making Catch maps
 
 Simply use the "catch" model. It's trained with Catch mode maps.
 
 However, since no one knows how to play it, I'm not sure if the generated maps are good or not. Please give opinions.
 
-## Making Mania maps
+### Making Mania maps
 
 Mania mode uses a different notebook (page of code) because there are many things needed to specially set up.
 
