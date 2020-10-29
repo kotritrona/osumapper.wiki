@@ -100,9 +100,9 @@ Note that each model has different default parameters. Type `model_params` in an
 
 ## The GAN
 
-The GAN part takes a lot of time to run. For a full length song it will take about 5-10 minutes depending on difficulty.
+The GAN part takes a long time to run. For a full length song it will take about 5-10 minutes depending on difficulty.
 
-You can go play some osu! in the meantime. After it finishes training, downloads will pop up.
+Play some osu! in the meantime. After it finishes training, downloads will pop up.
 
 Put the generated .osu file in the map folder (replacing the one with timing only) to see the results in osu!.
 
