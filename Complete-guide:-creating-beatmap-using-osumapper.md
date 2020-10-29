@@ -1,6 +1,6 @@
-## First step: time your song in osu!
+## Time your song in osu!
 
-In order to create a beatmap, osumapper needs the correct timing, i.e. BPM and offset.
+In order to create a beatmap, osumapper needs the correct timing first, i.e. BPM and offset.
 
 The best way is to do it yourself. There are many tutorials for timing in osu!, like [the first one I found on youtube](https://www.youtube.com/watch?v=xauZuMPgiQw).
 
