@@ -8,13 +8,13 @@ The best way is to do it yourself. There are many tutorials for osu! timing, lik
 
 However, since doing it yourself goes against the idea of auto-mapping, I also suggest using [Timing Analyzer by statementreply](https://osu.ppy.sh/users/126198). Put it in the osu! folder and give it music file, then it calculates the BPM and offset. It works about 90% of the time.
 
-[[[PIC1]]]
+![PIC1](https://i.imgur.com/9SEluWJ.jpg)
 
 Maps with more than one timing sections are supported. More than 100 like LeaF Aleph-0 though, will probably make osumapper act weird.
 
 After timing is completed, press Control+S to save and use this option to open the map folder.
 
-[[[PIC2]]]
+![PIC2](https://i.imgur.com/7WspHVq.jpg)
 
 The folder contains an .osu file and a music file (audio.mp3). These files are needed for osumapper to generate the map.
 
@@ -51,11 +51,11 @@ It's better to manually run each block of code from top to bottom, until you upl
 
 The first time you run any code, it will pop a prompt like this. Press "RUN ANYWAY" to run code.
 
-[[[PIC3]]]
+![PIC3](https://i.imgur.com/HHFEfyq.jpg)
 
 When the code is running, the play button on the left will start to roll. When the rolling stops the code finishes running.
 
-[[[PIC4]]]
+![PIC4](https://i.imgur.com/RtdG191.jpg)
 
 ### Choose a pre-trained model
 
@@ -63,29 +63,27 @@ At first you can use a pre-trained model to create maps. Training a model is cov
 
 To choose a model, change this part of code to one of the options explained above the code.
 
-[[[PIC5]]]
+![PIC5](https://i.imgur.com/FAO3P2x.jpg)
 
 Note that "Taiko" needs a little bit more setup later.
 
 ### Upload map and music file
 
-The next block of code will ask you to upload .osu and music file.
-
-They are in the map folder previously created in osu!.
+The next block of code will ask you to upload .osu and music file. They are in the map folder previously created in osu!.
 
 After uploading them, you can select "Runtime" -> "Run after" in the next block to run everything else.
 
-[[[PIC6]]]
+![PIC6](https://i.imgur.com/7MUoXIA.jpg)
 
 ### Changing the model parameters
 
 You can change the model parameters by uncommenting these parts in the code, before running them:
 
-[[[PIC7]]]
+![PIC7](https://i.imgur.com/Vht32cF.jpg)
 
-[[[PIC8]]]
+![PIC8](https://i.imgur.com/z5dbQia.jpg)
 
-[[[PIC10]]]
+![PIC10](https://i.imgur.com/psvVejq.jpg)
 
 Remove the `#` in front to change these from comments to real code.
 
@@ -93,11 +91,11 @@ The most important model parameters are
 - note_density (in the "calculate map rhythm" part): it determines how many notes are placed on the map, which is the biggest factor for map difficulty.
 - max_ticks_for_ds (in the "map flow" part): set to 1 for a jump map, 2 for a non-jump map. It decides when the distance snap is turned on.
 - box_loss_border and box_loss_value: if the generated map has all the circles and sliders at the corners, increase these two parameters to fix them.
-- slider_regularizer: It makes the streams look nice. The modes are explained in this picture: [[[PICTURE SLIDER_REGULARIZER]]]
+- slider_regularizer: It makes the streams look nice. The modes are explained in this picture: [https://i.imgur.com/itIxulE.jpg](https://i.imgur.com/itIxulE.jpg)
 
 Note that each model has different default parameters. Type `model_params` in an empty code block to view them.
 
-[[[PIC9]]]
+![PIC9](https://i.imgur.com/YEfh5ih.jpg)
 
 ## The GAN
 
@@ -113,7 +111,7 @@ If you're in the editor, you need to exit without saving and return to reload it
 
 For Taiko maps you need to uncomment this part at the second last block of code. It applies taiko hitsounds (d/k/D/K) on the map.
 
-[[[PIC11]]]
+![PIC11](https://i.imgur.com/MusrPRD.jpg)
 
 ## Making Catch maps
 
@@ -129,7 +127,7 @@ https://colab.research.google.com/github/kotritrona/osumapper/blob/master/v7.0/m
 
 The only difference is you have to set the osu! map to mania mode and correct key count in Song Setup.
 
-[[[PIC12]]]
+![PIC12](https://i.imgur.com/jYWR2zu.jpg)
 
 After that, do the same as the guide above.
 
@@ -167,7 +165,7 @@ First of all, you need to create a file `maplist.txt` that contains maps you wan
 
 I have created a helper tool to make this list. Run `node gen_maplist.js` to start it.
 
-[[[PIC13]]]
+![PIC13](https://i.imgur.com/NIjcKYu.jpg)
 
 Use the Filters to find maps you want. "Reverse" means the filter condition is reversed, i.e. filters to maps that don't satisfy the condition.
 
@@ -179,13 +177,31 @@ To find only taiko, catch or mania maps, you need to use the "Game Mode" filter 
 
 ### Start training
 
-Open `01_Training.ipynb` to start training. Press Ctrl+Enter to run every block of code.
+Run `01_Training.ipynb` to start training. Press Ctrl+Enter to run every block of code.
 
 For taiko and mania training, there are some code you need to uncomment before training.
 
-[[[PIC14]]]
+![PIC14](https://i.imgur.com/7z99rj2.jpg)
 
-[[[PIC15]]]
+![PIC15](https://i.imgur.com/9dpqjHf.jpg)
+
+### Making maps locally
+
+Run `02_Mapmaking.ipynb` to make maps in the local Jupyter Notebook.
+
+Most of it is the same as the Colab one, except instead of uploading .osu and music you only need to write the .osu path here.
+
+![local](https://i.imgur.com/6w2ruGq.png)
+
+Generated map will be under the `osumapper\v7.0` folder.
+
+### Auto timing (Fully automatic beatmap creation)
+
+In the above mentioned block of code, uncomment the timing part and set a music file path to do automatic timing with Timing Analyzer.
+
+.osu file will be automatically generated with metadata read from the music file (ID3) and mostly random difficulty settings.
+
+We have finally achieved fully automatic beatmap creation.
 
 ### Training on Colab
 
@@ -199,17 +215,19 @@ Run the first block of code in `01_Training.ipynb`, after which it will generate
 
 Upload these files into your Google Drive under a `NPZ\` folder in "My Drive".
 
-[[[NPZFILE PIC]]]
+![PIC18](https://i.imgur.com/fhfwCxz.png)
 
 After that, simply run every block of code in the notebook.
 
 It will ask you for an auth code in one of the blocks to connect to your Google Drive (so it can use the NPZ files).
 
-[[[PIC16]]]
+![PIC16](https://i.imgur.com/fT967a4.jpg)
 
 When it finishes training, downloads will pop up.
 
 Additionally it will replace the default model with the newly trained model so you can create maps with it.
+
+![PIC17](https://i.imgur.com/6kRWY6b.jpg)
 
 ## Other
 
