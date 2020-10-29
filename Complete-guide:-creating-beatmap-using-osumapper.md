@@ -1,4 +1,4 @@
-# First step: time your song in osu!
+## First step: time your song in osu!
 
 In order to create a beatmap, osumapper needs the correct timing, i.e. BPM and offset.
 
@@ -14,7 +14,7 @@ After timing is completed, press Control+S to save and use this option to open t
 
 <MAP_FOLDER>
 
-# Using Colab
+## Using Colab
 
 Colab is an interactive programming platform supported by Google for researching machine learning.
 
@@ -55,13 +55,14 @@ The most important model parameters are
 
 Note that each model has different default parameters. Type `model_params` in an empty code block to view them.
 
-# Making Taiko and Catch mode maps
+## Making Taiko and Catch mode maps
 
-# Making Mania maps
+## Making Mania maps
 
 https://colab.research.google.com/github/kotritrona/osumapper/blob/master/v7.0/mania_Colab.ipynb
 
-# Installing it on your computer and training models
+## Installing it on your computer and training models
 
 ### Wip
 
+## Other
