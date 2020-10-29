@@ -27,7 +27,8 @@ Different beatmap makers tend to use different settings, but generally this is g
 - Circle Size: Most osu! maps use circle size 4.
 - Approach Rate: Set it to 8 for Hard level or 9 for Insane level map. Some people like 9.5 or 10.
 - Overall Difficulty: Probably around 6-8 for an Insane level.
-- Slider velocity (in the timing panel): The default value (1.4) is usually too slow. 1.8 is a good start for an Insane level map.
+- Slider velocity (in the timing panel): The default value (1.4) is usually too slow. 1.8 is a good start for an Insane level map.<br>
+  (Always 1.4 for Taiko)
 
 After this, press Control+S to save the file, and proceed to Colaboratory.
 
