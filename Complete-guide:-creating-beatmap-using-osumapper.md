@@ -1,6 +1,6 @@
 ## Time your song in osu!
 
-In order to create a beatmap, osumapper needs the correct timing first, i.e. **BPM and offset**.
+In order to create a beatmap, osumapper needs the correct timing first, i.e. BPM and offset.
 
 When a music file is imported to osu! editor, timing is the first thing it asks you to do.
 
@@ -170,7 +170,7 @@ After the install is finished, use the Jupyter Notebook (it will also show up in
 
 ### Creating Maplist
 
-First of all, you need to create a file `maplist.txt` that contains maps you want to train with.
+First of all, you need to create a file `maplist.txt` that contains paths to .osu files you want to train with.
 
 I have created a helper tool to make this list. Run `node gen_maplist.js` to start it.
 
