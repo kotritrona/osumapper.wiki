@@ -22,7 +22,7 @@ The folder contains an .osu file and a music file (audio.mp3). These files are n
 
 You'll also want to set the difficulty settings in the Song Setup dialog, because I didn't let osumapper change them automatically.
 
-Different beatmap makers tend to use different settings, but generally this is good for a random new mapper:
+Different beatmap makers tend to use different settings, but generally this is good for a random new map:
 
 - Circle Size: Most osu! maps use circle size 4.
 - Approach Rate: Set it to 8 for Hard level or 9 for Insane level map. Some people like 9.5 or 10.
