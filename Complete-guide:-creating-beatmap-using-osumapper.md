@@ -66,8 +66,6 @@ To choose a model, change this part of code to one of the options explained abov
 
 ![PIC5](https://i.imgur.com/FAO3P2x.jpg)
 
-Note that "Taiko" needs a little bit more setup later.
-
 ### Upload map and music file
 
 The next block of code will ask you to upload .osu and music file. They are in the map folder previously created in osu!.
