@@ -245,8 +245,8 @@ Use the default model then to create maps using the trained model.
 For saved models, you can upload them somewhere that can be publicly downloaded, e.g. Github, then use code like
 
 ```
-!curl <github_url_to_"saved_rhythm_model"> models/default/rhythm_model
-!curl <github_url_to_"flow_dataset.npz"> models/default/flow_dataset.npz
+!curl <raw_github_url_to_"saved_rhythm_model"> models/default/rhythm_model
+!curl <raw_github_url_to_"flow_dataset.npz"> models/default/flow_dataset.npz
 ```
 
 to replace the default model.
