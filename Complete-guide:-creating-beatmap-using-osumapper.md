@@ -242,7 +242,7 @@ When you train a model in the `Colab_Training` notebook, it will replace the def
 
 Use the default model then to create maps using the trained model.
 
-For saved models, you can upload them somewhere that can be publicly downloaded, e.g. Github, then use code like
+For saved models, you can upload them somewhere that can be directly downloaded, e.g. Github, then use code like
 
 ```
 !curl <raw_github_url_to_"saved_rhythm_model"> models/default/rhythm_model
