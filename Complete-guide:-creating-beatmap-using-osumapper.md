@@ -234,9 +234,21 @@ It will ask you for an auth code in one of the blocks to connect to your Google 
 
 When it finishes training, downloads will pop up.
 
-Additionally it will replace the default model with the newly trained model so you can create maps with it.
-
 ![PIC17](https://i.imgur.com/6kRWY6b.jpg)
+
+### Using your saved models in the Colab page
+
+When you train a model in the `Colab_Training` notebook, it will replace the default model in addition to the download.
+
+Use the default model then to create maps using the trained model.
+
+For saved models, you can upload them somewhere that can be publicly downloaded, e.g. Github, then use code like
+
+`!wget <github_url_to_"saved_rhythm_model"> models/default/rhythm_model
+!wget <github_url_to_"flow_dataset.npz"> models/default/flow_dataset.npz
+`
+
+to replace the default model.
 
 ## Other
 
